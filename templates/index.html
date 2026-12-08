@@ -1,0 +1,49 @@
+{% extends "base.html" %} {% block judul %}Beranda{% endblock %} {% block konten
+%}
+<h1>Pengamanan Data dengan AES-256-GCM</h1>
+<p>
+  Aplikasi ini mengenkripsi dan mendekripsi pesan teks serta file dokumen (PDF,
+  DOCX, TXT) menggunakan algoritma
+  <b>Advanced Encryption Standard (AES)</b> kunci 256 bit dengan mode
+  <b>Galois/Counter Mode (GCM)</b>.
+</p>
+
+<h2>Modul Operasi</h2>
+<table class="modul">
+  <thead>
+    <tr>
+      <th style="width: 28%">Modul</th>
+      <th>Deskripsi Teknis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="{{ url_for('halaman_teks') }}">Pesan Teks</a></td>
+      <td>Enkripsi pesan menjadi ciphertext Base64, dan dekripsi kembali.</td>
+    </tr>
+    <tr>
+      <td><a href="{{ url_for('halaman_file') }}">File Dokumen</a></td>
+      <td>
+        Enkripsi file PDF, DOCX, atau TXT menjadi file <code>.enc</code>, dan
+        dekripsi kembali.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Cara Kerja Singkat</h2>
+<ol>
+  <li>
+    Kunci yang kamu ketik diubah menjadi kunci 256 bit dengan
+    <code>PBKDF2-SHA256</code> dan <code>salt</code> acak.
+  </li>
+  <li>
+    Data dienkripsi dengan <code>AES-GCM</code> memakai <code>nonce</code> acak,
+    menghasilkan ciphertext dan tag autentikasi.
+  </li>
+  <li>
+    Saat dekripsi, tag diverifikasi. Jika kunci salah atau data diubah, proses
+    ditolak.
+  </li>
+</ol>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %} {% block judul %}Pesan Teks{% endblock %} {% block
+konten %}
+<h1>Enkripsi / Dekripsi Pesan Teks</h1>
+
+{% if error %}
+<div class="pesan gagal">[GAGAL] {{ error }}</div>
+{% endif %}
+
+<form method="post">
+  <fieldset>
+    <legend>PARAMETER MASUKAN</legend>
+    <label for="masukan"
+      >Pesan (untuk enkripsi) / Ciphertext Base64 (untuk dekripsi):</label
+    >
+    <textarea id="masukan" name="masukan" rows="5" required>
+{{ request.form.get('masukan', '') }}</textarea
+    >
+
+    <label for="kunci">Kunci (Passphrase):</label>
+    <input
+      type="password"
+      id="kunci"
+      name="kunci"
+      required
+      autocomplete="off"
+    />
+
+    <div class="tombol">
+      <button type="submit" name="aksi" value="enkripsi">Enkripsi</button>
+      <button type="submit" name="aksi" value="dekripsi" class="sekunder">
+        Dekripsi
+      </button>
+      <a href="{{ url_for('halaman_teks') }}" class="reset">Reset</a>
+    </div>
+  </fieldset>
+</form>
+
+{% if hasil is not none %}
+<fieldset>
+  <legend>KELUARAN (OUTPUT)</legend>
+  <label for="hasil">Hasil:</label>
+  <textarea id="hasil" rows="5" readonly>{{ hasil }}</textarea>
+</fieldset>
+{% endif %} {% if info %}
+<h2>Informasi Parameter</h2>
+<table class="info">
+  {% for k, v in info %}
+  <tr>
+    <th>{{ k }}</th>
+    <td>{{ v }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %} {% endblock %}

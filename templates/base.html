@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block judul %}AES-256-GCM{% endblock %} | Kriptografi</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="wadah">
+      <header>
+        <div class="judul-aplikasi">Kriptografi AES-256-GCM</div>
+        <div class="subjudul-aplikasi">
+          Utilitas Enkripsi &amp; Dekripsi Terautentikasi (PBKDF2-SHA256 / GCM)
+        </div>
+        <nav>
+          <a
+            href="{{ url_for('beranda') }}"
+            class="{{ 'aktif' if request.endpoint == 'beranda' }}"
+            >[ Beranda ]</a
+          >
+          <a
+            href="{{ url_for('halaman_teks') }}"
+            class="{{ 'aktif' if request.endpoint == 'halaman_teks' }}"
+            >[ Pesan Teks ]</a
+          >
+          <a
+            href="{{ url_for('halaman_file') }}"
+            class="{{ 'aktif' if request.endpoint == 'halaman_file' }}"
+            >[ File Dokumen ]</a
+          >
+        </nav>
+      </header>
+      <main>{% block konten %}{% endblock %}</main>
+      <footer>
+        Implementasi Kriptografi AES-256 mode GCM &middot; Proyek Kriptografi
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+{% extends "base.html" %} {% block judul %}File Dokumen{% endblock %} {% block
+konten %}
+<h1>Enkripsi / Dekripsi File Dokumen</h1>
+<p class="catatan">
+  <b>Spesifikasi:</b> Enkripsi mendukung PDF, DOCX, TXT. Dekripsi mendukung file
+  berekstensi <code>.enc</code>. Maksimal {{ batas }} MB. File diproses di
+  memori dan tidak disimpan di server.
+</p>
+
+{% if error %}
+<div class="pesan gagal">[GAGAL] {{ error }}</div>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  <fieldset>
+    <legend>PARAMETER BERKAS</legend>
+    <label for="berkas">File Sumber:</label>
+    <input type="file" id="berkas" name="berkas" required />
+
+    <label for="kunci">Kunci (Passphrase):</label>
+    <input
+      type="password"
+      id="kunci"
+      name="kunci"
+      required
+      autocomplete="off"
+    />
+
+    <div class="tombol">
+      <button type="submit" name="aksi" value="enkripsi">Enkripsi</button>
+      <button type="submit" name="aksi" value="dekripsi" class="sekunder">
+        Dekripsi
+      </button>
+      <a href="{{ url_for('halaman_file') }}" class="reset">Reset</a>
+    </div>
+  </fieldset>
+</form>
+
+{% if info %}
+<h2>Informasi Parameter</h2>
+<table class="info">
+  {% for k, v in info %}
+  <tr>
+    <th>{{ k }}</th>
+    <td class="pecah">{{ v }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %} {% if unduh %}
+<p>
+  <a
+    class="unduh"
+    download="{{ unduh.nama }}"
+    href="data:application/octet-stream;base64,{{ unduh.isi }}"
+    >[ Unduh Berkas: {{ unduh.nama }} ]</a
+  >
+</p>
+{% endif %} {% endblock %}

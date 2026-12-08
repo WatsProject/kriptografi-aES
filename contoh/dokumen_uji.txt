@@ -1,0 +1,13 @@
+Dokumen Uji Kriptografi AES-256-GCM
+
+Dokumen ini dibuat khusus sebagai bahan pengujian aplikasi enkripsi dan dekripsi berbasis algoritma Advanced Encryption Standard (AES) dengan mode Galois/Counter Mode (GCM). Isi dokumen tidak mengandung informasi pribadi atau rahasia.
+
+Kriptografi adalah ilmu yang mempelajari cara mengamankan informasi agar hanya dapat dibaca oleh pihak yang berhak. Dalam enkripsi simetris, pengirim dan penerima memakai kunci yang sama untuk mengubah pesan menjadi bentuk yang tidak dapat dibaca, lalu mengembalikannya seperti semula.
+
+AES bekerja pada blok data berukuran 128 bit dengan panjang kunci 128, 192, atau 256 bit. Setiap blok diproses melalui beberapa putaran yang terdiri atas operasi SubBytes, ShiftRows, MixColumns, dan AddRoundKey. Pada aplikasi ini digunakan kunci 256 bit yang diturunkan dari kata sandi pengguna menggunakan PBKDF2 dengan SHA-256.
+
+Mode GCM menggabungkan enkripsi dengan autentikasi. Selain ciphertext, proses enkripsi menghasilkan tag autentikasi sepanjang 16 byte. Saat dekripsi, tag tersebut diperiksa terlebih dahulu. Jika kunci salah atau data telah diubah, pemeriksaan gagal dan data tidak dikembalikan.
+
+Pengujian dilakukan dengan mengenkripsi dokumen ini, mendekripsinya kembali, lalu membandingkan nilai hash SHA-256 sebelum dan sesudah proses. Apabila kedua nilai hash sama, berarti dokumen kembali utuh tanpa perubahan satu byte pun.
+
+Teks tambahan untuk memperbesar ukuran berkas: keamanan informasi bertumpu pada tiga prinsip utama, yaitu kerahasiaan, integritas, dan ketersediaan. Kerahasiaan memastikan data hanya dapat diakses oleh pihak berwenang. Integritas memastikan data tidak berubah tanpa izin. Ketersediaan memastikan data dapat diakses ketika dibutuhkan.
