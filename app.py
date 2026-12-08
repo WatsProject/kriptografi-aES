@@ -15,7 +15,7 @@ from aes_crypto import KunciSalahError, dekripsi, enkripsi
 from berkas import EKSTENSI_ENKRIPSI, FORMAT_DIDUKUNG
 from pesan import dekripsi_teks, enkripsi_teks
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public", static_url_path="")
 BATAS_MB = 5
 app.config["MAX_CONTENT_LENGTH"] = BATAS_MB * 1024 * 1024   # batas ukuran upload
 

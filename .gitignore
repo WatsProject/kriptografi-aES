@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+contoh/*.enc
+contoh/hasil_*
+contoh/rusak*
+.vercel
+.venv/

@@ -1,0 +1,305 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  background-color: #f4f4f0;
+  color: #111111;
+  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.wadah {
+  max-width: 780px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border: 1px solid #333333;
+}
+
+/* Header & Navigasi Klasik */
+header {
+  background-color: #e8e8e2;
+  border-bottom: 2px solid #333333;
+  padding: 14px 20px;
+}
+
+.judul-aplikasi {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: bold;
+  letter-spacing: 0.3px;
+  margin: 0 0 8px 0;
+}
+
+.subjudul-aplikasi {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  color: #444444;
+  margin: 0 0 12px 0;
+}
+
+nav {
+  border-top: 1px solid #999999;
+  padding-top: 8px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+
+nav a {
+  display: inline-block;
+  color: #0000aa;
+  text-decoration: none;
+  margin-right: 8px;
+  padding: 2px 6px;
+  border: 1px solid transparent;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+nav a.aktif {
+  color: #000000;
+  font-weight: bold;
+  background-color: #d4d4cc;
+  border-color: #666666;
+}
+
+/* Konten Utama */
+main {
+  padding: 20px;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  margin: 0 0 12px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #333333;
+}
+
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  margin: 22px 0 8px 0;
+  padding: 4px 8px;
+  background-color: #efefef;
+  border-left: 3px solid #333333;
+}
+
+p {
+  margin: 0 0 12px 0;
+}
+
+.catatan {
+  background-color: #faf9f2;
+  border: 1px solid #999999;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* Tabel Modul Beranda */
+table.modul {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px 0;
+}
+
+table.modul th,
+table.modul td {
+  border: 1px solid #333333;
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.modul th {
+  background-color: #efefef;
+  font-size: 13px;
+}
+
+table.modul a {
+  color: #0000aa;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* Formulir Klasik */
+fieldset {
+  border: 1px solid #555555;
+  padding: 14px 16px;
+  margin: 0 0 16px 0;
+  background-color: #fcfcfa;
+}
+
+legend {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 0 6px;
+  color: #222222;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  font-size: 13px;
+  margin: 10px 0 4px 0;
+}
+
+label:first-of-type {
+  margin-top: 0;
+}
+
+textarea,
+input[type="password"],
+input[type="file"] {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #444444;
+  border-radius: 0;
+  background-color: #ffffff;
+  color: #000000;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+
+textarea:focus,
+input[type="password"]:focus {
+  outline: 2px solid #000080;
+  outline-offset: -2px;
+}
+
+textarea[readonly] {
+  background-color: #f2f2ec;
+  color: #111111;
+}
+
+/* Tombol Utilitas Klasik */
+.tombol {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+button {
+  padding: 6px 16px;
+  border: 1px solid #222222;
+  border-radius: 0;
+  background-color: #222222;
+  color: #ffffff;
+  font-family: Tahoma, Verdana, sans-serif;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #444444;
+}
+
+button.sekunder {
+  background-color: #e4e4de;
+  color: #111111;
+}
+
+button.sekunder:hover {
+  background-color: #d4d4cc;
+}
+
+a.reset {
+  padding: 5px 12px;
+  border: 1px solid #777777;
+  background-color: #ffffff;
+  color: #333333;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+a.reset:hover {
+  background-color: #eeeeee;
+}
+
+/* Pesan Error & Tombol Unduh */
+.pesan.gagal {
+  border: 1px solid #990000;
+  background-color: #fff0f0;
+  color: #880000;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+}
+
+a.unduh {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 14px;
+  border: 1px solid #004400;
+  background-color: #e8f4e8;
+  color: #003300;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: bold;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+a.unduh:hover {
+  background-color: #d4ead4;
+}
+
+/* Tabel Informasi Parameter */
+table.info {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+table.info th,
+table.info td {
+  border: 1px solid #666666;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.info th {
+  width: 30%;
+  background-color: #efefef;
+  font-weight: bold;
+}
+
+table.info td {
+  font-family: "Courier New", Courier, monospace;
+  word-break: break-all;
+}
+
+ol {
+  margin: 8px 0 0 0;
+  padding-left: 22px;
+}
+
+ol li {
+  margin-bottom: 6px;
+}
+
+/* Footer */
+footer {
+  border-top: 1px solid #999999;
+  background-color: #e8e8e2;
+  padding: 10px 20px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  color: #444444;
+  text-align: center;
+}

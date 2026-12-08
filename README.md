@@ -10,7 +10,8 @@
 - `pesan.py` : enkripsi/dekripsi pesan teks (UTF-8 <-> Base64)
 - `berkas.py` : enkripsi/dekripsi file PDF, DOCX, TXT
 - `cli.py` : antarmuka terminal
-- `app.py` : aplikasi web Flask (templates/ dan static/)
+- `app.py` : aplikasi web Flask (templates/ dan public/)
+- `public/` : file statis (style.css); folder ini juga yang dipakai Vercel
 - `uji.py` : pengujian otomatis
 - `contoh/` : taruh file PDF/DOCX/TXT uji di sini
 
@@ -29,6 +30,14 @@ Kunci ditanyakan lewat prompt; atau pakai `-k KUNCI`.
 
 lalu buka http://127.0.0.1:5000 di browser.
 File diproses di memori (tidak disimpan di server), maksimal 5 MB.
+
+## Deploy ke Vercel
+
+1. Push proyek ke GitHub.
+2. Buka vercel.com/new, impor repositori, lalu klik Deploy (Flask terdeteksi otomatis dari `app.py`).
+
+Catatan: di Vercel, ukuran permintaan dan respons dibatasi 4,5 MB. Karena hasil dikirim sebagai Base64,
+file yang praktis bisa diproses maksimal sekitar 3 MB.
 
 ## Pengujian
 
